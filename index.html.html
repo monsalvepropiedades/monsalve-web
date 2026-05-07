@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monsalve Propiedades · Gran Concepción</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --gold: #C9A96E;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --mid: #2E2E2E;
+    --text: #E8E4DE;
+    --muted: #888880;
+    --light: #F5F2EE;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(204,0,0,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 36px; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid rgba(204,0,0,0.15);
+    padding: 1rem 4rem;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--light);
+  }
+  .logo span { color: var(--red); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--light); }
+  .nav-cta {
+    background: var(--red);
+    color: white !important;
+    padding: 0.5rem 1.4rem !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; color: white !important; }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(204,0,0,0.07) 0%, transparent 60%),
+      linear-gradient(135deg, #0A0A0A 0%, #141414 50%, #0D0D0D 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(204,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(204,0,0,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-content {
+    position: relative;
+    padding: 0 4rem;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--red);
+  }
+  .hero-eyebrow span {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--light);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+  .hero-actions {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateX(3px); }
+  .btn-secondary {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(136,136,128,0.3);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--light); border-color: var(--light); }
+
+  .hero-stats {
+    position: absolute;
+    right: 4rem;
+    bottom: 4rem;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--light);
+    line-height: 1;
+  }
+  .stat-num sup { font-size: 1rem; color: var(--red); }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--red));
+    animation: scrollDown 2s ease infinite;
+  }
+  .scroll-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+  }
+
+  /* SECTIONS BASE */
+  section { position: relative; }
+  .section-inner { padding: 8rem 4rem; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 300;
+    color: var(--light);
+    line-height: 1.1;
+  }
+  h2 em { font-style: italic; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(204,0,0,0.3), transparent);
+  }
+
+  /* SERVICIOS */
+  #servicios { background: var(--dark); }
+  .servicios-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+  .servicios-desc {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 0.95rem;
+    align-self: end;
+  }
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(204,0,0,0.1);
+  }
+  .servicio-card {
+    background: var(--dark);
+    padding: 3rem 2.5rem;
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 0;
+    background: var(--red);
+    transition: height 0.4s;
+  }
+  .servicio-card:hover::before { height: 100%; }
+  .servicio-card:hover { background: var(--dark2); }
+  .servicio-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(204,0,0,0.15);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.4s;
+  }
+  .servicio-card:hover .servicio-num { color: rgba(204,0,0,0.3); }
+  .servicio-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--light);
+    margin-bottom: 1rem;
+  }
+  .servicio-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* PROPIEDADES */
+  #propiedades { background: var(--black); }
+  .prop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .prop-filter {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .filter-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'Barlow', sans-serif;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+  .prop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .prop-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--dark2);
+    overflow: hidden;
+    cursor: none;
+  }
+  .prop-card-inner {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+  }
+  .prop-placeholder {
+    position: absolute; inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prop-placeholder svg { opacity: 0.05; }
+  .prop-tag {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .prop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .prop-location {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .prop-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: white;
+  }
+  .prop-price span {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-left: 0.3rem;
+  }
+  .prop-card:hover .prop-card-inner {
+    background: linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.6) 60%, rgba(204,0,0,0.1) 100%);
+  }
+  .prop-card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .prop-card:hover .prop-card-bg { transform: scale(1.04); }
+
+  /* MAPA / ZONA */
+  #zona { background: var(--dark); }
+  .zona-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .zona-map {
+    aspect-ratio: 1;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+  .zona-map svg { width: 100%; height: 100%; }
+  .zona-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .zona-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--light);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+  .zona-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+  .comunas-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .comuna-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .comuna-dot {
+    width: 5px; height: 5px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTACTO */
+  #contacto {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  #contacto::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(204,0,0,0.06) 0%, transparent 70%);
+  }
+  .contacto-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+  .contacto-info {
+    padding-top: 1rem;
+  }
+  .contacto-detail {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+  .cd-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .cd-value {
+    font-size: 1.05rem;
+    color: var(--light);
+  }
+  .contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .form-group label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    color: var(--light);
+    padding: 0.9rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    width: 100%;
+    cursor: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--red);
+    background: var(--dark3);
+  }
+  .form-group select option { background: var(--dark2); }
+  .form-group textarea { resize: none; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 1.1rem 2.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--red-dark); transform: translateX(3px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--light); }
+  .footer-right {
+    font-size: 0.72rem;
+    color: rgba(136,136,128,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.5); opacity: 0.3; }
+  }
+
+  /* PROP CARD COLORS */
+  .prop-bg-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .prop-bg-2 { background: linear-gradient(135deg, #1a0a0a 0%, #2d1515 50%, #3d1a1a 100%); }
+  .prop-bg-3 { background: linear-gradient(135deg, #0a1a0a 0%, #0d2a0d 50%, #1a3a1a 100%); }
+  .prop-bg-4 { background: linear-gradient(135deg, #1a1510 0%, #2a2015 50%, #3a2d20 100%); }
+  .prop-bg-5 { background: linear-gradient(135deg, #0a0a1a 0%, #15152d 50%, #1a1a3d 100%); }
+  .prop-bg-6 { background: linear-gradient(135deg, #1a0d12 0%, #2d1520 50%, #3d1a2a 100%); }
+
+  /* ARCHITECTURE ICONS IN PROP CARDS */
+  .prop-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prop-icon svg {
+    opacity: 0.07;
+    width: 60%;
+    height: 60%;
+  }
+
+  /* MAP ANIMATION */
+  .map-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ECONOMIC TICKER */
+  .ticker-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid rgba(204,0,0,0.2);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .ticker-label {
+    flex-shrink: 0;
+    background: var(--red);
+    color: white;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0 1rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0;
+  }
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    height: 36px;
+  }
+  .ticker-name {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ticker-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--light);
+  }
+  .ticker-val.loading { color: var(--muted); font-size: 0.7rem; }
+  .ticker-change {
+    font-size: 0.6rem;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .ticker-change.up { background: rgba(34,100,50,0.3); color: #5cb870; }
+  .ticker-change.down { background: rgba(180,30,30,0.3); color: #e07070; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.8rem;
+  }
+  .wa-tooltip {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    font-size: 0.78rem;
+    padding: 0.6rem 1rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    line-height: 1.4;
+  }
+  .wa-btn {
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    cursor: none;
+    position: relative;
+  }
+  .wa-btn::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(37,211,102,0.3);
+    animation: waPulse 2.5s ease infinite;
+  }
+  .wa-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+  .wa-float:hover .wa-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  @keyframes waPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.25); opacity: 0; }
+  }
+
+  /* PROP CARD LOADING STATE */
+  .prop-card.skeleton .prop-card-inner { display: none; }
+  .prop-card.skeleton .prop-card-bg { background: var(--dark3); }
+  .prop-card.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+    animation: shimmer 1.5s ease infinite;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 2rem; }
+    .hero-stats { right: 2rem; bottom: 3rem; gap: 2rem; }
+    .section-inner { padding: 5rem 2rem; }
+    .servicios-header { grid-template-columns: 1fr; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .prop-grid { grid-template-columns: 1fr 1fr; }
+    .zona-inner { grid-template-columns: 1fr; }
+    .contacto-inner { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ECONOMIC TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">Indicadores</div>
+  <div style="overflow:hidden;flex:1">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- duplicated for seamless loop -->
+      <div class="ticker-item"><span class="ticker-name">UF</span><span class="ticker-val loading" id="t-uf">cargando…</span></div>
+      <div class="ticker-item"><span class="ticker-name">USD</span><span class="ticker-val loading" id="t-usd">cargando…</span></div>
+      <div class="ticker-item"><span class="ticker-name">IPC mensual</span><span class="ticker-val loading" id="t-ipc">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">IPC acumulado</span><span class="ticker-val loading" id="t-ipc-ac">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">UTM</span><span class="ticker-val loading" id="t-utm">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">Euro</span><span class="ticker-val loading" id="t-euro">—</span></div>
+      <!-- DUPLICATE for loop -->
+      <div class="ticker-item"><span class="ticker-name">UF</span><span class="ticker-val" id="t-uf2">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">USD</span><span class="ticker-val" id="t-usd2">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">IPC mensual</span><span class="ticker-val" id="t-ipc2">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">IPC acumulado</span><span class="ticker-val" id="t-ipc-ac2">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">UTM</span><span class="ticker-val" id="t-utm2">—</span></div>
+      <div class="ticker-item"><span class="ticker-name">Euro</span><span class="ticker-val" id="t-euro2">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">Hola Marcelo, quiero consultar<br>sobre una propiedad 👋</div>
+  <a class="wa-btn" href="https://wa.me/56966604332?text=Hola%20Marcelo%2C%20quiero%20consultar%20sobre%20una%20propiedad" target="_blank" aria-label="Contactar por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">Monsalve <span>Propiedades</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#zona">Zona</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>Gran Concepción · Biobío</span>
+    </div>
+    <h1>Donde cada<br>propiedad tiene<br><em>su historia</em></h1>
+    <p class="hero-sub">Corretaje y administración inmobiliaria de excelencia en la Región del Biobío. Compra, venta y arriendo con respaldo profesional.</p>
+    <div class="hero-actions">
+      <a href="#propiedades" class="btn-primary">Ver propiedades</a>
+      <a href="#contacto" class="btn-secondary">Hablar con un agente</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">19<sup>+</sup></div>
+      <div class="stat-label">Años de trayectoria</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1.000<sup>+</sup></div>
+      <div class="stat-label">Operaciones cerradas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Comunas activas</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="servicios-header">
+      <div class="reveal">
+        <div class="section-label">Nuestros servicios</div>
+        <h2>Lo que hacemos,<br><em>lo hacemos bien</em></h2>
+      </div>
+      <p class="servicios-desc reveal reveal-delay-2">
+        Un equipo dedicado a acompañarte en cada etapa del proceso inmobiliario, con conocimiento local del mercado de la Región del Biobío y metodología profesional en cada gestión.
+      </p>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card reveal">
+        <div class="servicio-num">01</div>
+        <div class="servicio-title">Compra y Venta</div>
+        <p class="servicio-text">Tasación precisa, estrategia de marketing y acompañamiento legal en cada transacción. Tu propiedad en el mejor precio.</p>
+      </div>
+      <div class="servicio-card reveal reveal-delay-2">
+        <div class="servicio-num">02</div>
+        <div class="servicio-title">Arriendo</div>
+        <p class="servicio-text">Captación de arrendatarios calificados, contratos seguros y administración mensual de cuentas. Renta sin preocupaciones.</p>
+      </div>
+      <div class="servicio-card reveal reveal-delay-3">
+        <div class="servicio-num">03</div>
+        <div class="servicio-title">Administración</div>
+        <p class="servicio-text">Gestión integral de propiedades en arriendo: cobros, mantenciones, reportería y representación ante arrendatarios.</p>
+      </div>
+      <div class="servicio-card reveal">
+        <div class="servicio-num">04</div>
+        <div class="servicio-title">Tasación</div>
+        <p class="servicio-text">Informes de valor de mercado respaldados en datos CBR, comparables activos y análisis de zona para decisiones informadas.</p>
+      </div>
+      <div class="servicio-card reveal reveal-delay-2">
+        <div class="servicio-num">05</div>
+        <div class="servicio-title">Inversión</div>
+        <p class="servicio-text">Asesoría para inversionistas: rentabilidad proyectada, análisis de riesgo y oportunidades en el mercado regional.</p>
+      </div>
+      <div class="servicio-card reveal reveal-delay-3">
+        <div class="servicio-num">06</div>
+        <div class="servicio-title">Comercial</div>
+        <p class="servicio-text">Locales, oficinas y bodegas en Gran Concepción. Experiencia en activos comerciales con alto potencial de retorno.</p>
+      </div>
+      <div class="servicio-card reveal" style="grid-column: 1 / -1; border-top: 1px solid rgba(204,0,0,0.15);">
+        <div class="servicio-num">07</div>
+        <div class="servicio-title">Asesoría Jurídica y Legal</div>
+        <p class="servicio-text">Acompañamiento legal en cada etapa de la operación: revisión de títulos, contratos de compraventa, promesas, contratos de arriendo y coordinación con notarías y CBR. Operaciones seguras y bien respaldadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="section-inner">
+    <div class="prop-header reveal">
+      <div>
+        <div class="section-label">Portfolio actual</div>
+        <h2>Propiedades<br><em>destacadas</em></h2>
+      </div>
+      <div class="prop-filter">
+        <button class="filter-btn active" onclick="setFilter(this,'todo')">Todo</button>
+        <button class="filter-btn" onclick="setFilter(this,'venta')">Venta</button>
+        <button class="filter-btn" onclick="setFilter(this,'arriendo')">Arriendo</button>
+      </div>
+    </div>
+    <div class="prop-grid" id="propGrid">
+      <div class="prop-card reveal">
+        <div class="prop-card-bg prop-bg-1"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="40" width="60" height="50" stroke="white" stroke-width="2"/>
+            <polyline points="10,45 50,15 90,45" stroke="white" stroke-width="2"/>
+            <rect x="40" y="65" width="20" height="25" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag">Venta</div>
+          <div class="prop-name">Departamento Quinta Junge</div>
+          <div class="prop-location">Concepción, Biobío</div>
+          <div class="prop-price">UF 3.200 <span>aprox.</span></div>
+        </div>
+      </div>
+      <div class="prop-card reveal reveal-delay-1">
+        <div class="prop-card-bg prop-bg-2"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="20" width="50" height="70" stroke="white" stroke-width="2"/>
+            <rect x="35" y="30" width="10" height="10" stroke="white" stroke-width="1.5"/>
+            <rect x="55" y="30" width="10" height="10" stroke="white" stroke-width="1.5"/>
+            <rect x="35" y="50" width="10" height="10" stroke="white" stroke-width="1.5"/>
+            <rect x="55" y="50" width="10" height="10" stroke="white" stroke-width="1.5"/>
+            <rect x="42" y="70" width="16" height="20" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag" style="background:#888">Arriendo</div>
+          <div class="prop-name">Edificio Maihuen</div>
+          <div class="prop-location">San Pedro de la Paz</div>
+          <div class="prop-price">$550.000 <span>/ mes</span></div>
+        </div>
+      </div>
+      <div class="prop-card reveal reveal-delay-2">
+        <div class="prop-card-bg prop-bg-3"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="50" width="70" height="40" stroke="white" stroke-width="2"/>
+            <rect x="15" y="50" width="30" height="40" stroke="white" stroke-width="1.5"/>
+            <polyline points="5,55 85,55" stroke="white" stroke-width="1"/>
+            <polyline points="15,35 40,15 65,35" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag">Venta</div>
+          <div class="prop-name">Casa Los Castaños</div>
+          <div class="prop-location">Concepción</div>
+          <div class="prop-price">UF 5.800 <span>aprox.</span></div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <div class="prop-card-bg prop-bg-4"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="30" width="60" height="60" stroke="white" stroke-width="2"/>
+            <line x1="50" y1="30" x2="50" y2="90" stroke="white" stroke-width="1.5"/>
+            <line x1="20" y1="60" x2="80" y2="60" stroke="white" stroke-width="1.5"/>
+            <rect x="28" y="38" width="14" height="14" stroke="white" stroke-width="1.5"/>
+            <rect x="58" y="38" width="14" height="14" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag" style="background:#888">Arriendo</div>
+          <div class="prop-name">Oficina O'Higgins 630</div>
+          <div class="prop-location">Centro, Concepción</div>
+          <div class="prop-price">$680.000 <span>/ mes</span></div>
+        </div>
+      </div>
+      <div class="prop-card reveal reveal-delay-2">
+        <div class="prop-card-bg prop-bg-5"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="10" width="40" height="80" stroke="white" stroke-width="2"/>
+            <rect x="38" y="20" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="54" y="20" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="38" y="38" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="54" y="38" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="38" y="56" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="54" y="56" width="8" height="8" stroke="white" stroke-width="1.5"/>
+            <rect x="43" y="73" width="14" height="17" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag">Venta</div>
+          <div class="prop-name">Local Comercial Ongolmo</div>
+          <div class="prop-location">Concepción · H5 Comercial</div>
+          <div class="prop-price">UF 10.100 <span>aprox.</span></div>
+        </div>
+      </div>
+      <div class="prop-card reveal reveal-delay-3">
+        <div class="prop-card-bg prop-bg-6"></div>
+        <div class="prop-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="45" r="20" stroke="white" stroke-width="2"/>
+            <path d="M 30 80 Q 50 55 70 80" stroke="white" stroke-width="1.5" fill="none"/>
+            <line x1="50" y1="10" x2="50" y2="25" stroke="white" stroke-width="2"/>
+            <polyline points="20,30 35,42" stroke="white" stroke-width="1.5"/>
+            <polyline points="80,30 65,42" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="prop-card-inner">
+          <div class="prop-tag">Venta</div>
+          <div class="prop-name">Terreno 3 há · Los Ángeles</div>
+          <div class="prop-location">Los Ángeles, Biobío</div>
+          <div class="prop-price">UF 2.900 <span>aprox.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ZONA -->
+<section id="zona">
+  <div class="section-inner">
+    <div class="zona-inner">
+      <div class="zona-map reveal-left">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#1A1A1A"/>
+          <!-- Simplified Gran Concepción map outline -->
+          <path d="M 80 120 L 100 80 L 140 60 L 200 50 L 260 70 L 300 100 L 320 150 L 310 200 L 290 240 L 260 280 L 220 310 L 180 320 L 140 300 L 110 270 L 90 230 L 70 190 Z"
+                fill="none" stroke="rgba(204,0,0,0.2)" stroke-width="1"/>
+          <!-- River Biobío -->
+          <path d="M 60 210 Q 120 195 180 205 Q 240 215 300 200 Q 340 190 380 205"
+                fill="none" stroke="rgba(100,150,200,0.25)" stroke-width="8"/>
+          <text x="150" y="198" fill="rgba(100,150,200,0.4)" font-size="8" font-family="Barlow,sans-serif" letter-spacing="3">RÍO BIOBÍO</text>
+          <!-- Grid lines -->
+          <line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="0" y1="300" x2="400" y2="300" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="100" y1="0" x2="100" y2="400" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="200" y1="0" x2="200" y2="400" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="300" y1="0" x2="300" y2="400" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <!-- Comunas puntos -->
+          <!-- Concepción -->
+          <circle cx="190" cy="165" r="16" fill="rgba(204,0,0,0.12)" stroke="rgba(204,0,0,0.4)" stroke-width="1"/>
+          <circle cx="190" cy="165" r="5" fill="#CC0000"/>
+          <circle cx="190" cy="165" r="5" fill="#CC0000" class="map-pulse" style="animation-delay:0s"/>
+          <text x="205" y="162" fill="rgba(232,228,222,0.7)" font-size="9" font-family="Barlow,sans-serif">Concepción</text>
+          <!-- San Pedro -->
+          <circle cx="190" cy="225" r="10" fill="rgba(204,0,0,0.08)" stroke="rgba(204,0,0,0.25)" stroke-width="1"/>
+          <circle cx="190" cy="225" r="4" fill="rgba(204,0,0,0.7)"/>
+          <text x="205" y="228" fill="rgba(136,136,128,0.8)" font-size="8" font-family="Barlow,sans-serif">San Pedro de la Paz</text>
+          <!-- Talcahuano -->
+          <circle cx="145" cy="140" r="10" fill="rgba(204,0,0,0.08)" stroke="rgba(204,0,0,0.25)" stroke-width="1"/>
+          <circle cx="145" cy="140" r="4" fill="rgba(204,0,0,0.7)"/>
+          <text x="112" y="130" fill="rgba(136,136,128,0.8)" font-size="8" font-family="Barlow,sans-serif">Talcahuano</text>
+          <!-- Hualpén -->
+          <circle cx="155" cy="175" r="8" fill="rgba(204,0,0,0.06)" stroke="rgba(204,0,0,0.2)" stroke-width="1"/>
+          <circle cx="155" cy="175" r="3" fill="rgba(204,0,0,0.5)"/>
+          <!-- Coronel -->
+          <circle cx="170" cy="270" r="8" fill="rgba(204,0,0,0.06)" stroke="rgba(204,0,0,0.2)" stroke-width="1"/>
+          <circle cx="170" cy="270" r="3" fill="rgba(204,0,0,0.5)"/>
+          <text x="182" y="274" fill="rgba(136,136,128,0.8)" font-size="8" font-family="Barlow,sans-serif">Coronel</text>
+          <!-- Chiguayante -->
+          <circle cx="230" cy="178" r="8" fill="rgba(204,0,0,0.06)" stroke="rgba(204,0,0,0.2)" stroke-width="1"/>
+          <circle cx="230" cy="178" r="3" fill="rgba(204,0,0,0.5)"/>
+          <text x="240" y="182" fill="rgba(136,136,128,0.8)" font-size="8" font-family="Barlow,sans-serif">Chiguayante</text>
+          <!-- Lota -->
+          <circle cx="155" cy="300" r="7" fill="rgba(204,0,0,0.06)" stroke="rgba(204,0,0,0.2)" stroke-width="1"/>
+          <circle cx="155" cy="300" r="3" fill="rgba(204,0,0,0.5)"/>
+          <text x="165" y="304" fill="rgba(136,136,128,0.8)" font-size="8" font-family="Barlow,sans-serif">Lota</text>
+          <!-- Label -->
+          <text x="15" y="370" fill="rgba(136,136,128,0.3)" font-size="7" font-family="Barlow,sans-serif" letter-spacing="2">GRAN CONCEPCIÓN · BIOBÍO</text>
+        </svg>
+      </div>
+      <div class="zona-info reveal-right">
+        <div class="section-label">Nuestra zona</div>
+        <div class="zona-title">Centro/sur<br>de Chile</div>
+        <p class="zona-text">Con base en Gran Concepción, operamos en todas las regiones desde Valparaíso hasta La Araucanía. Presencia local, red nacional.</p>
+        <div style="margin-bottom:1.2rem">
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:0.7rem">Base principal</div>
+          <div class="comunas-list">
+            <div class="comuna-item"><div class="comuna-dot"></div>Concepción</div>
+            <div class="comuna-item"><div class="comuna-dot"></div>San Pedro de la Paz</div>
+            <div class="comuna-item"><div class="comuna-dot"></div>Talcahuano</div>
+            <div class="comuna-item"><div class="comuna-dot"></div>Hualpén</div>
+            <div class="comuna-item"><div class="comuna-dot"></div>Chiguayante</div>
+            <div class="comuna-item"><div class="comuna-dot"></div>Coronel · Lota</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.7rem">Cobertura regional</div>
+          <div class="comunas-list">
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Valparaíso · Viña del Mar</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Región Metropolitana</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>O'Higgins</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Maule</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Ñuble</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Biobío</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>Los Ángeles</div>
+            <div class="comuna-item"><div class="comuna-dot" style="background:var(--muted)"></div>La Araucanía</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="contacto-inner">
+      <div class="contacto-info reveal-left">
+        <div class="section-label">Contáctanos</div>
+        <h2>Hablemos de<br><em>tu propiedad</em></h2>
+        <div class="contacto-detail">
+          <div>
+            <div class="cd-label">Representante</div>
+            <div class="cd-value">Marcelo Monsalve R.</div>
+          </div>
+          <div>
+            <div class="cd-label">Teléfono</div>
+            <div class="cd-value">+56 9 6760 4332</div>
+          </div>
+          <div>
+            <div class="cd-label">Correo</div>
+            <div class="cd-value">mmr@monsalvepropiedades.cl</div>
+          </div>
+          <div>
+            <div class="cd-label">Zona</div>
+            <div class="cd-value">Gran Concepción · Región del Biobío</div>
+          </div>
+        </div>
+      </div>
+      <div class="contacto-form reveal-right">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+56 9 ....">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@correo.cl">
+        </div>
+        <div class="form-group">
+          <label>¿Qué necesitas?</label>
+          <select>
+            <option value="">Selecciona una opción</option>
+            <option>Comprar una propiedad</option>
+            <option>Vender mi propiedad</option>
+            <option>Arrendar una propiedad</option>
+            <option>Administración de propiedad</option>
+            <option>Tasación</option>
+            <option>Inversión inmobiliaria</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje (opcional)</label>
+          <textarea placeholder="Cuéntanos más sobre lo que buscas..."></textarea>
+        </div>
+        <button class="form-submit">Enviar consulta →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Monsalve <span>Propiedades</span></div>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#zona">Zona</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="footer-right">© 2025 Monsalve Propiedades · Gran Concepción</div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 4 + 'px';
+  cursor.style.top = my - 4 + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx - 18 + 'px';
+  ring.style.top = ry - 18 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button, .prop-card, .servicio-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    ring.style.transform = 'scale(1.5)';
+    ring.style.borderColor = 'rgba(204,0,0,0.7)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+    ring.style.borderColor = 'rgba(204,0,0,0.4)';
+  });
+});
+
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// FILTER
+function setFilter(btn, type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prop-card').forEach(card => {
+    const tag = card.querySelector('.prop-tag');
+    if (!tag) return;
+    const cardType = tag.textContent.trim().toLowerCase();
+    if (type === 'todo' || cardType.includes(type)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// =============================================
+// ECONOMIC DATA — mindicador.cl (free, no key)
+// =============================================
+async function loadIndicadores() {
+  try {
+    const res = await fetch('https://mindicador.cl/api');
+    const d = await res.json();
+
+    const fmt = (v, decimals=2) => '$' + Number(v).toLocaleString('es-CL', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+    const fmtPct = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+
+    const uf = fmt(d.uf.valor);
+    const usd = fmt(d.dolar.valor, 0);
+    const ipc = fmtPct(d.ipc.valor);
+    const utm = fmt(d.utm.valor, 0);
+    const euro = fmt(d.euro.valor, 0);
+
+    // Set ticker values (both copies for seamless loop)
+    ['t-uf','t-uf2'].forEach(id => { const el = document.getElementById(id); if(el){el.textContent = uf; el.className='ticker-val';} });
+    ['t-usd','t-usd2'].forEach(id => { const el = document.getElementById(id); if(el){el.textContent = usd; el.className='ticker-val';} });
+    ['t-ipc','t-ipc2'].forEach(id => { const el = document.getElementById(id); if(el){el.textContent = ipc; el.className='ticker-val'; el.style.color = d.ipc.valor > 0 ? '#5cb870' : '#e07070';} });
+    ['t-utm','t-utm2'].forEach(id => { const el = document.getElementById(id); if(el){el.textContent = utm; el.className='ticker-val';} });
+    ['t-euro','t-euro2'].forEach(id => { const el = document.getElementById(id); if(el){el.textContent = euro; el.className='ticker-val';} });
+
+    // IPC ACUMULADO: fetch current year history
+    const year = new Date().getFullYear();
+    const resIpc = await fetch(`https://mindicador.cl/api/ipc/${year}`);
+    const ipcData = await resIpc.json();
+    if (ipcData.serie && ipcData.serie.length > 0) {
+      // Product of (1 + rate/100) for each month, minus 1
+      const acum = ipcData.serie.reduce((acc, item) => acc * (1 + item.valor / 100), 1) - 1;
+      const acumStr = (acum > 0 ? '+' : '') + (acum * 100).toFixed(2) + '%';
+      ['t-ipc-ac','t-ipc-ac2'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el){ el.textContent = acumStr; el.className='ticker-val'; el.style.color = acum > 0 ? '#5cb870' : '#e07070'; }
+      });
+    }
+  } catch(e) {
+    console.warn('No se pudo cargar indicadores:', e);
+  }
+}
+loadIndicadores();
+
+// =============================================
+// SUPABASE — Propiedades dinámicas
+// =============================================
+// CONFIGURACIÓN: reemplaza con tu anon key de Supabase
+const SUPABASE_URL = 'https://kxycjzfuqjnikprmqlik.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4eWNqemZ1cWpuaWtwcm1xbGlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxMTI3MDIsImV4cCI6MjA5MTY4ODcwMn0.JCLCQiRdi3M8RodvaEvzvMgkGO_C-futTZukLPDgUTM';
+
+async function loadPropiedades() {
+  // Intentar con nombre de tabla más probable del CRM
+  const tablas = ['propiedades', 'properties', 'listings'];
+  let props = null;
+  let tablaUsada = '';
+
+  for (const tabla of tablas) {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabla}?select=*&order=created_at.desc&limit=12`, {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+      });
+      if (r.ok) {
+        const data = await r.json();
+        if (Array.isArray(data)) { props = data; tablaUsada = tabla; break; }
+      }
+    } catch(e) {}
+  }
+
+  if (!props || props.length === 0) {
+    console.info('Supabase: tabla no encontrada o sin datos. Tablas intentadas:', tablas);
+    return;
+  }
+
+  console.info(`✅ Supabase conectado — tabla: "${tablaUsada}", registros: ${props.length}`);
+  console.info('Columnas disponibles:', Object.keys(props[0]));
+
+    const grid = document.getElementById('propGrid');
+    const bgClasses = ['prop-bg-1','prop-bg-2','prop-bg-3','prop-bg-4','prop-bg-5','prop-bg-6'];
+    const tagColors = { venta: '#CC0000', arriendo: '#555', otros: '#888' };
+
+    grid.innerHTML = props.map((p, i) => {
+      const titulo = p.nombre || 'Propiedad';
+      const tipo = (p.tipo || 'Propiedad').trim();
+      const operacion = (p.operacion || 'venta').toLowerCase();
+      const direccion = p.comuna || '';
+      const precioUF = p.precio_uf || null;
+      const precioCLP = p.precio || null;
+      const imagen = p.imagen_url || p.imagen || null;
+
+      const tagColor = operacion === 'arriendo' ? '#555' : '#CC0000';
+
+      let precioLabel;
+      if (precioUF) {
+        precioLabel = `UF ${Number(precioUF).toLocaleString('es-CL', {minimumFractionDigits:0})} <span>${operacion === 'arriendo' ? '/ mes' : 'aprox.'}</span>`;
+      } else if (precioCLP) {
+        precioLabel = `$${Number(precioCLP).toLocaleString('es-CL')} <span>${operacion === 'arriendo' ? '/ mes' : 'CLP'}</span>`;
+      } else {
+        precioLabel = `<span style="color:var(--muted);font-size:0.8rem">Precio a consultar</span>`;
+      }
+
+      const extras = [];
+      if (p.dormitorios) extras.push(`${p.dormitorios} dorm.`);
+      if (p.banos) extras.push(`${p.banos} baños`);
+      const extrasHtml = extras.length ? `<div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;letter-spacing:0.05em">${extras.join(' · ')}</div>` : '';
+
+      const imgStyle = imagen ? `background:url('${imagen}') center/cover no-repeat;` : '';
+      return `
+        <div class="prop-card reveal">
+          <div class="prop-card-bg ${bgClasses[i % 6]}" style="${imgStyle}"></div>
+          ${!imagen ? `<div class="prop-icon"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="60" height="50" stroke="white" stroke-width="2"/><polyline points="10,45 50,15 90,45" stroke="white" stroke-width="2"/><rect x="40" y="65" width="20" height="25" stroke="white" stroke-width="2"/></svg></div>` : ''}
+          <div class="prop-card-inner">
+            <div class="prop-tag" style="background:${tagColor}">${p.operacion || 'Venta'}</div>
+            <div class="prop-name">${titulo}</div>
+            <div class="prop-location">${direccion}${tipo ? ' · ' + tipo : ''}</div>
+            ${extrasHtml}
+            <div class="prop-price">${precioLabel}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+loadPropiedades();
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  const heroGrid = document.querySelector('.hero-grid');
+  if (heroContent) heroContent.style.transform = `translateY(${y * 0.3}px)`;
+  if (heroGrid) heroGrid.style.transform = `translateY(${y * 0.15}px)`;
+});
+</script>
+</body>
+</html>
