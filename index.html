@@ -1454,7 +1454,7 @@ async function loadPropiedades() {
       const direccion = p.comuna || '';
       const precioUF = p.precio_uf || null;
       const precioCLP = p.precio || null;
-      const imagen = p.imagen_url || p.imagen || null;
+      const imagen = p.foto_url || p.imagen_url || p.imagen || null;
 
       const tagColor = operacion === 'arriendo' ? '#555' : '#CC0000';
 
@@ -1482,6 +1482,7 @@ async function loadPropiedades() {
             <div class="prop-name">${titulo}</div>
             <div class="prop-location">${direccion}${tipo ? ' · ' + tipo : ''}</div>
             ${extrasHtml}
+            <div class="prop-desc" style="font-size:0.75rem;color:var(--muted);margin:0.4rem 0;line-height:1.4;">${p.descripcion || ''}</div>
             <div class="prop-price">${precioLabel}</div>
           </div>
         </div>`;
